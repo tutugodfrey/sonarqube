@@ -35,4 +35,10 @@ kubectl -n sonarqube create secret generic postgres-credentials --from-literal=p
 kubectl -n sonarqube exec -it postgresql-f6f54c59-kn45m -- bash
 create database sonarqube;
 
+
+kubectl get nodes -o json | jq '.items[].spec.taints'
+
+kubectl taint nodes controlplane node-role.kubernetes.io/control-plane:NoSchedule-
+
+
 ```

@@ -1,6 +1,7 @@
 #! /bin/bash
 kubectl create namespace sonarqube
 
+kubectl taint nodes controlplane node-role.kubernetes.io/control-plane:NoSchedule-
 kubectl apply -f postgresql-credentials.yaml
 kubectl apply -f postgresql-deployment.yaml
 kubectl apply -f postgresql-service.yaml
