@@ -1,0 +1,29 @@
+service:
+  type: NodePort
+postgresql:
+  enabled: false # Disable the bundled PostgreSQL
+externalDatabase:
+  host: postgresql
+  port: 5432
+  database: sonarqube
+  user: postgres
+  password:
+    secretName: postgres-credentials # Refer to a Kubernetes Secret
+    secretKey: password
+monitoringPasscode: sonarpasscode
+edition: developer
+resources:
+  limits:
+    cpu: 800m
+    memory: 6144M
+    ephemeral-storage: 512000M
+  requests:
+    cpu: 400m
+    memory: 200M
+    ephemeral-storage: 500M
+jdbcOverwrite:
+  enabled: true
+  jdbcUrl: "jdbc:postgresql://postgresql/sonarqube"
+  jdbcUsername: "postgres"
+  jdbcSecretName: "postgres-credentials"
+  jdbcSecretPasswordKey: "password"
